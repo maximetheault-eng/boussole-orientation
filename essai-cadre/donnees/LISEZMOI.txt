@@ -1,0 +1,3 @@
+Base des métiers de la Boussole, dérivée des données Onisep (Idéo-Fiches métiers, Idéo-Métiers), France Travail (ROME 4.0) et LIFT, HEC Paris.
+Licence : Open Database License (ODbL) 1.0, https://opendatacommons.org/licenses/odbl/1-0/
+Les thèmes, traits et valeurs associés à chaque métier sont une adaptation de la Boussole.
