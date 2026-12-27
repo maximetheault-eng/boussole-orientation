@@ -365,6 +365,48 @@ mark.vide .lu{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:i
 .por-c .portrait .bloc{transition:transform .3s ease-out,box-shadow .3s ease-out}.por-c .portrait .bloc:hover{transform:translateY(-4px);box-shadow:0 10px 24px #1427431f}}
 @media(prefers-reduced-motion:reduce){.report-banner .aig,.ch,.por-c .portrait .bloc{transition:none}.ch.pop{animation:none}.scale label:hover .ch,.por-c .portrait .bloc:hover{transform:none}.report-banner .aig{transform:none}.report-banner .petale path,.report-banner .mot,#screen-results .universe-card:before{transition:none}.report-banner .petale.vif :is(path,.mot){transform:none}}
 @media print{.report-banner .petale.vif :is(path,.mot),.report-banner .aig{transform:none}.por-c .portrait .bloc{box-shadow:none!important;transform:none!important}#screen-results .universe-card:before{display:none}}
+
+/* ===== Ouverture : un titre, la fleur, les trois thèmes préférés ===== */
+#screen-results .report-header.report-header{display:none}
+.report-banner .mot:not(.fortmot){display:none}.report-banner .fortmot text{font-size:27px!important;font-weight:750!important}
+.report-banner .quand{font-size:14px;color:#aec2d4;margin:16px 0 0;order:6}.report-banner.report-banner h1{margin:8px 0 28px;text-wrap:balance}.report-banner.report-banner>p{order:5;font-size:15px;line-height:23px}
+.report-banner .hrow{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px;order:4}.report-banner .hrow .btn{background:none;border:1px solid #6f86a3;color:#fff}.report-banner .hrow .btn:hover{background:#22395c}.report-banner .hrow .btn.voir{background:#fff;border-color:#fff;color:#142743}.report-banner .hrow .btn.voir:hover{background:#dfe8ef}
+.podium>div{background:var(--d);color:#142743;padding:22px 32px 20px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}.podium b{font-stretch:72%;font-weight:800;font-size:46px;line-height:1}.podium span{font-weight:700;font-size:20px;white-space:nowrap}
+@media screen and (min-width:761px){
+.report-banner.report-banner{min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 430px;grid-template-rows:auto auto auto 1fr auto auto;column-gap:56px;padding-block:44px 0;align-items:start}.report-banner.report-banner>*{grid-column:1;max-width:none!important;order:0}
+.report-banner.report-banner .rose.rose{position:relative;inset:auto;transform:none;width:430px;height:430px;grid-column:2;grid-row:1/6}.report-banner.report-banner h1{font-size:96px}.report-banner.report-banner>p{order:0}.report-banner .hrow{order:2}.report-banner .quand{order:1;margin-bottom:36px}
+.report-banner.report-banner .podium{grid-column:1/3;order:9;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-inline:min(-32px,calc(560px - 50vw))}}
+@media screen and (min-width:761px) and (max-width:1100px){.report-banner.report-banner{grid-template-columns:minmax(0,1fr) 340px;column-gap:28px}.report-banner.report-banner .rose.rose{width:340px;height:340px}.report-banner.report-banner h1{font-size:72px}.podium>div{padding:16px 16px 14px}.podium b{font-size:28px}.podium span{font-size:14px}}
+@media screen and (max-width:760px){.report-banner.report-banner{padding:20px 16px 32px;min-height:0;justify-content:flex-start}.report-banner.report-banner h1{font-size:56px;margin:4px 0 0}
+.report-banner.report-banner .rose.rose{order:3;width:270px;margin:0 auto 6px}.report-banner .hrow{gap:8px;margin-bottom:20px}.report-banner .hrow .voir{width:100%;min-height:48px;justify-content:center}
+.report-banner .podium{order:3;margin:0 -16px 20px}.podium>div{padding:11px 16px 10px}.podium b{font-size:30px}.podium span{font-size:16px}}
+/* ===== Tableau des métiers ===== */
+.sommaire{margin-bottom:56px}.sommaire button{font:inherit;color:inherit;text-align:left;background:none;border:0;cursor:pointer}.sommaire button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.sommaire>.st{font-weight:800;font-stretch:72%;font-size:38px;line-height:1.05;margin:0 0 20px}.sommaire ul{margin:0;padding:0}.sommaire li{list-style:none}.sommaire h4{font-size:16px;font-weight:700;margin:26px 0 6px;padding:0}
+.sommaire li button,.sommaire .chef{display:grid;grid-template-columns:14px minmax(0,1fr) 190px 190px;gap:0 18px;align-items:center;padding:0 12px}.sommaire li button{width:100%;padding-block:11px;min-height:46px}.sommaire .chef{font-size:14px;color:#5b6d80}.sommaire .chef span:first-child{grid-column:1/3}
+.sommaire li:nth-child(odd) button{background:#eef3f7}.sommaire li button:hover{background:#dfe8ef}.sommaire li i{width:14px;height:14px;background:var(--d)}.sommaire li b{font-size:17px;line-height:22px}.sommaire li span{font-size:15px;color:#43566b}
+/* Bouton de retour : dans la marge sur grand écran, sinon sur une fine bande en haut, pour ne jamais couvrir le texte */
+.revenir{position:fixed;z-index:28;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}.revenir.la{opacity:1;visibility:visible}
+.revenir button{font:700 14px/18px Archivo,system-ui,sans-serif;background:#142743;color:#fff;border:0;cursor:pointer;text-align:left}.revenir button:hover{background:#22395c}.revenir button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+@media(min-width:1440px){.revenir{right:12px;bottom:24px}.revenir button{max-width:148px;padding:11px 14px;box-shadow:0 6px 24px #14274333}}
+@media(max-width:1439px){.revenir{inset:0 0 auto;background:#fff;box-shadow:0 1px 0 #d3dee8;padding:6px max(32px,calc(50vw - 560px))}.revenir button{padding:0 16px;min-height:40px}}@media(max-width:760px){.revenir{padding-inline:16px}}
+@media(prefers-reduced-motion:reduce){.revenir{transition:none}}
+.career h3:focus{outline:none}.arrive{animation:arr 1.4s ease-out}@keyframes arr{0%,45%{background:#ffe573}100%{background:transparent}}@media(prefers-reduced-motion:reduce){.arrive{animation:none}}
+@media screen and (max-width:760px){.sommaire>.st{font-size:32px;text-wrap:balance}.sommaire .chef{display:none}.sommaire li button{grid-template-columns:8px minmax(0,1fr) auto;gap:2px 14px;padding-block:10px;min-height:56px}.sommaire li i{grid-row:1/3;height:100%;width:8px}.sommaire li b{grid-column:2/4;font-size:16px;line-height:20px}.sommaire li span{font-size:14px;line-height:19px}.sommaire li span:last-child{text-align:right}}
+/* ===== Notes communes, une seule fois ===== */
+.commun{background:#eef3f7;padding:26px 28px 14px;margin:8px 0 44px}.commun h4{font-size:24px;font-stretch:76%;font-weight:800;line-height:1.1;margin:0 0 14px}.commun .cg{column-count:2;column-gap:40px}.commun .cg div{break-inside:avoid;margin-bottom:14px;font-size:15px;line-height:22px}.commun b{display:block}.commun p.p{margin:0;font-size:15px;line-height:22px;color:inherit}
+#screen-results .career .rep{display:none!important}@media(max-width:760px){.commun .cg{column-count:1}.commun{padding:20px 18px 6px;margin-bottom:28px}}
+/* ===== Carte blanche qui se replie ===== */
+#bandeauReprise .court{display:none}#bandeauReprise.petit{width:max-content;left:auto;padding:0;background:#142743;color:#fff}#bandeauReprise.petit>*{display:none}#bandeauReprise.petit .court{all:unset;display:block;cursor:pointer;font-weight:700;font-size:14px;line-height:20px;padding:12px 18px;color:#fff}#bandeauReprise.petit .court:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+@media(min-width:1440px){#bandeauReprise.petit{right:12px}#bandeauReprise.petit .court{max-width:148px;box-sizing:border-box;padding:10px 14px}}
+@media(min-width:761px) and (max-width:1439px){#bandeauReprise.petit{right:0}#bandeauReprise.petit .court{writing-mode:vertical-rl;font-size:13px;padding:16px 4px;line-height:20px}}
+#bandeauReprise.gene{opacity:0;visibility:hidden}
+/* ===== PDF : un métier par page ===== */
+@media print{.revenir,.voir{display:none!important}.report-banner.report-banner>p{font-size:9.5pt;line-height:1.45}.report-banner .podium{display:none}
+.sommaire{margin-bottom:20px}.sommaire>.st{font-size:18pt;margin-bottom:10px}.sommaire li button{min-height:0;padding-block:5px}.sommaire :is(li b,li span,h4,.chef){font-size:9.5pt!important;line-height:1.3}.sommaire h4{margin:10px 0 3px;break-after:avoid}.sommaire li{break-inside:avoid}
+.commun{padding:12px 16px 4px;margin-bottom:16px;break-inside:avoid}.commun .cg div,.commun p.p{font-size:9pt!important;line-height:1.4!important}.commun h4{font-size:13pt}
+#screen-results .career.career{break-before:page;border-top:0;padding-top:0;padding-bottom:0}#screen-results .career h3{font-size:22pt}#screen-results .career .route{margin-bottom:10px}#screen-results .career>p{font-size:10.5pt;line-height:1.4}
+.route:has(>.campus-results):not(:has(.campus-results>*:not(.rep))){display:none}}
 </style>
 </head>
 <body>
@@ -1473,4 +1515,54 @@ document.addEventListener('change',e=>{const c=e.target.closest?.('.scale')&&e.t
 let att=0;new MutationObserver(()=>{if(!att){att=1;setTimeout(()=>{att=0;prepare();},0);}}).observe(z,{childList:true,subtree:true});prepare();
 /* Le message « Tes réponses sont revenues » ne suit pas l’élève sur le compte rendu, où il couvrirait la fleur */
 const avant=render;let vu=step;render=function(){const change=step!==vu;vu=step;avant();if(change&&step===6)document.getElementById('bandeauReprise')?.remove();};}
+</script><script>
+'use strict';
+{const z=document.getElementById('screen-results'),qa=(s,r=z)=>[...r.querySelectorAll(s)],N=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;if(t==='button')e.type='button';return e;};
+const T=['#f78467','#30d3b9','#b7abe8','#f0bf53','#8fe3d6','#d3dee8'],titre=t=>t.replace(/ \([^)]*\)/g,'');
+/* Défilement fluide, en moins d’une seconde quelle que soit la distance ; un geste de l’élève l’arrête */
+let anime=0;const stop=()=>{cancelAnimationFrame(anime);anime=0;};for(const t of ['wheel','touchstart','keydown','pointerdown'])addEventListener(t,stop,{passive:true});
+const glisse=(e,d,fin)=>{stop();const but=()=>Math.max(0,Math.min(scrollY+e.getBoundingClientRect().top-d,document.documentElement.scrollHeight-innerHeight)),y0=scrollY,y=but(),bouge=y=>scrollTo({top:y,behavior:'instant'});if(matchMedia('(prefers-reduced-motion:reduce)').matches){bouge(y);return fin?.();}
+ const D=Math.min(850,450+Math.abs(y-y0)/60);let t0=0;const pas=t=>{t0=t0||t;const p=Math.min(1,(t-t0)/D),k=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;if(p<1){bouge(y0+(y-y0)*k);anime=requestAnimationFrame(pas);}else{anime=0;bouge(but());fin?.();}};anime=requestAnimationFrame(pas);};
+const versListe=()=>{const s=z.querySelector('.sommaire');if(s)glisse(s,16,()=>{s.querySelector('li button').focus({preventScroll:true});});};
+const versMetier=f=>glisse(f,innerWidth<1440?56:8,()=>{const t=f.querySelector('h3');t.tabIndex=-1;t.focus({preventScroll:true});t.classList.remove('arrive');void t.offsetWidth;t.classList.add('arrive');});
+/* Bouton « Revenir aux 16 métiers » : seulement pendant la lecture des fiches, une fois la liste sortie de l’écran */
+const revenir=N('div','revenir no-print'),br=N('button');revenir.append(br);br.addEventListener('click',versListe);document.body.append(revenir);
+const montreRetour=()=>{const s=step===6&&z.querySelector('.sommaire'),p=s&&s.closest('.panel').getBoundingClientRect();revenir.classList.toggle('la',!!s&&s.getBoundingClientRect().bottom<0&&p.bottom>innerHeight*.5);};
+addEventListener('scroll',montreRetour,{passive:true});addEventListener('resize',montreRetour);
+/* Tableau des métiers, avant les fiches */
+function tableau(F){const D=[],M=F.map(f=>{const [d,p]=f.querySelector('.category').textContent.split(' · ');if(!D.includes(d))D.push(d);const s=f.querySelector('.sal strong')?.textContent||'';return {f,d,p:p||'',n:titre(f.querySelector('h3').textContent),niv:f.querySelector('.career-meta .cle')?.textContent||'',sal:/\d/.test(s)?s:'Non publié'};});
+ const c=N('div','sommaire');c.append(N('div','st',`Tes ${M.length} métiers en un coup d’œil`));const ch=N('div','chef');ch.append(N('span','','Métier'),N('span','','Niveau d’accès'),N('span','','Salaire brut au début'));c.append(ch);
+ for(const p of new Set(M.map(m=>m.p))){const u=N('ul');for(const m of M.filter(m=>m.p===p)){const l=N('li'),k=N('button');k.style.setProperty('--d',T[D.indexOf(m.d)%T.length]);k.append(N('i'),N('b','',m.n),N('span','',m.niv),N('span','',m.sal));k.addEventListener('click',()=>versMetier(m.f));l.append(k);u.append(l);}c.append(N('h4','',p),u);}
+ br.textContent=`Revenir aux ${M.length}\u00a0métiers`;return c;}
+/* Notes identiques d'une fiche à l'autre : écrites une seule fois, avant les fiches */
+function commun(F){const pareil=l=>l.length>2&&l.every(e=>e&&e.textContent===l[0].textContent),R=(f,t)=>qa('.route',f).find(r=>r.querySelector(':scope>b')?.textContent.startsWith(t)),box=N('div','commun'),cg=N('div','cg');
+ const note=(t,l)=>{l=l.filter(Boolean);if(!l.length)return;l.forEach(e=>e.classList.add('rep'));const d=N('div'),p=N('p','p');p.innerHTML=l[0].innerHTML;if(l[0].matches('.suggestion'))p.querySelector('b')?.remove();d.append(N('b','',t),p);cg.append(d);};
+ const cherche=(s,x)=>F.map(f=>qa(s,f).find(e=>x.test(e.textContent)));
+ note('Salaire',cherche('.sal .short-note',/^Salaire de départ/));note('Intelligence artificielle',cherche('.ia .short-note',/^Être exposé/));note('Emploi',cherche('.mar .short-note',/^Repère qualitatif/));
+ const co=F.map(f=>R(f,'Faisabilité')?.querySelector('p'));if(pareil(co))note('Coût et apprentissage',co);
+ note('Établissements',cherche('.route>.short-note',/^Données officielles/));const su=F.map(f=>f.querySelector(':scope>.suggestion'));if(pareil(su))note('À tester',su);
+ for(const f of F){qa('.market-strip>b',f).filter(e=>/^Marché du travail/.test(e.textContent)).concat(qa('.campus-results>p',f).filter(e=>/^Recherche non encore/.test(e.textContent)),qa('li>.report-label',f).filter(e=>/^Recherche à effectuer/.test(e.textContent))).forEach(e=>e.classList.add('rep'));
+  for(const e of qa('.mini-links a',f)){const c=/^Fiches de formation/.test(e.textContent)?'Onisep ↗':/^Comparer les/.test(e.textContent)?'Parcoursup ↗':'';if(c){e.title=e.textContent.replace(' ↗','');e.textContent=c;}}}
+ box.append(N('h4','','À savoir pour tous les métiers'),cg);return box;}
+/* Ouverture : les trois thèmes les mieux notés, sur la fleur et en bandes */
+function ouverture(ban,nb){const k=Object.keys(INTEREST),s=k.map(x=>computed.i[x]??0),mot=i=>INTEREST[k[i]].split(/,| et /)[0],P=qa('.petale',ban),pod=N('div','podium');
+ k.map((x,i)=>i).sort((x,y)=>s[y]-s[x]||x-y).slice(0,3).forEach(i=>{const t=P[i]?.querySelector('text');if(t){t.closest('.mot').classList.add('fortmot');t.textContent=mot(i);const x=+t.getAttribute('x');t.setAttribute('x',x-Math.sign(x)*16);t.setAttribute('y',9);}
+  if(!P[i]||!s[i])return;const d=N('div');d.style.setProperty('--d',P[i].querySelector('path').getAttribute('fill'));d.append(N('b','',mot(i)),N('span','',(1+4*s[i]).toFixed(1).replace('.',',')+' sur 5'));pod.append(d);});
+ const hr=z.querySelector('.report-header .hrow'),b=N('button','btn tiny voir','Voir tes '+nb+' métiers');b.addEventListener('click',versListe);ban.append(pod);if(hr){hr.prepend(b);ban.append(hr);}ban.append(N('div','quand',z.querySelector('.report-header .report-label').textContent));}
+let repere0=null;
+function pose(){if(step!==6||!computed)return;const ban=z.querySelector('.report-banner'),F=qa('.career');if(!ban?.querySelector('.rose')||!F.length||!z.querySelector('.essentiel')||z.querySelector('.sommaire'))return;
+ const g=z.querySelector('.career-grid');g.before(tableau(F),commun(F));ouverture(ban,F.length);montreRetour();
+ /* Garder à l'écran le bouton que l'élève vient d'utiliser */
+ if(repere0){const e=z.querySelector(repere0.s);if(e){scrollBy({top:e.getBoundingClientRect().top-repere0.y,behavior:'instant'});e.focus({preventScroll:true});}repere0=null;}}
+let att=0;new MutationObserver(()=>{if(!att){att=1;setTimeout(()=>{att=0;pose();},0);}}).observe(z,{childList:true,subtree:true});
+{const f=renderResults;renderResults=function(){const e=document.activeElement?.closest?.('#screen-results [data-fav]');repere0=e?{s:`[data-fav="${CSS.escape(e.dataset.fav)}"]`,y:e.getBoundingClientRect().top}:null;f();};}
+/* Carte blanche : ouverte à l'arrivée, repliée dès que l'élève descend ou répond. Repliée, elle se pose là où elle ne couvre rien. */
+const DIT=[[/^\s*Cet appareil est à toi/,'Cet appareil est à toi\u00a0?'],[/^\s*Tes réponses sont revenues/,'Tes réponses sont revenues']],carte=()=>{const c=document.getElementById('bandeauReprise');if(!c)return null;const p=c.querySelector('p'),d=DIT.find(x=>x[0].test(p?.textContent||''));if(!d)return null;
+ if(!c.querySelector('.court')){const b=N('button','court',d[1]);b.addEventListener('click',()=>{c.classList.remove('petit','gene');c.style.bottom='';c.dataset.y=scrollY;c.querySelector('.info-boutons button')?.focus({preventScroll:true});});c.append(b);c.dataset.y=scrollY;}return c;};
+const place=()=>{const c=carte();if(!c||!c.classList.contains('petit'))return;c.style.bottom='';const r=c.getBoundingClientRect(),B=qa('.scale label,input:not([type=hidden]),select,textarea,label,button,a,.scale-legend',document.querySelector('.screen:not(.hide)')||z).filter(e=>!c.contains(e)).map(e=>e.getBoundingClientRect()).filter(b=>b.width&&b.right>r.left-2&&b.left<r.right+2&&b.bottom>r.top-240&&b.top<r.bottom+6);
+ for(let d=0;d<=220;d+=6)if(!B.some(b=>b.bottom>r.top-d-6&&b.top<r.bottom-d+6)){if(d)c.style.bottom=innerHeight-r.bottom+d+'px';c.classList.remove('gene');return;}c.classList.add('gene');};
+let repos=0;const plie=()=>{const c=carte();if(!c)return;c.classList.add('petit','gene');clearTimeout(repos);repos=setTimeout(place,220);};
+addEventListener('scroll',()=>{const c=carte();if(c&&(c.classList.contains('petit')||Math.abs(scrollY-c.dataset.y)>60))plie();},{passive:true});addEventListener('resize',()=>{const c=carte();if(c?.classList.contains('petit'))plie();});
+for(const t of ['change','focusin'])document.addEventListener(t,e=>{if(e.target.closest?.('.screen')&&e.target.matches('input,select,textarea'))plie();});
+{const f=render;render=function(){f();montreRetour();carte();const c=document.getElementById('bandeauReprise');if(c?.classList.contains('petit'))plie();};}carte();pose();}
 </script></body></html>
