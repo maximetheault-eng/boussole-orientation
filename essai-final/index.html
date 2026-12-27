@@ -307,6 +307,17 @@ body[data-step="0"] .navbutton.navbutton.active,body[data-step="6"] .navbutton.n
 @media(max-width:760px){#bandeauReprise{right:12px;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));width:auto;padding:14px 16px 4px}}
 /* La question s’efface en bas de page pour ne couvrir ni « Continuer » ni les liens */
 #bandeauReprise{transition:opacity .2s,visibility .2s}#bandeauReprise.range{opacity:0;visibility:hidden}
+/* Rappel « encore un petit effort » : l’aiguille de la boussole cherche le nord */
+#rappel{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 20px;align-items:start;padding:24px 0 28px}
+#rappel .aiguille{grid-row:1/4;width:64px;height:64px;border-radius:50%;background:#142743;display:grid;place-items:center}#rappel svg{width:44px;height:44px;overflow:visible}
+#rappel h2{font-size:24px;line-height:28px;margin:4px 0 0}#rappel h2:focus{outline:none}#rappel p{margin:0;max-width:44em;color:var(--ink2)}
+#rappel mark{background:#fff1c2;color:inherit;padding:1px 5px}#rappel .btn{justify-self:start;margin-top:12px}
+.qcard.reste{background:#fff6d9;box-shadow:0 0 0 10px #fff6d9}.qcard.reste .qtag:after{content:" · à compléter";font-weight:700;color:var(--ink)}
+.navbutton.reste{position:relative}.navbutton.reste:after{content:"";position:absolute;top:11px;left:calc(50% + 8px);width:8px;height:8px;border-radius:50%;background:#ffd54a}.navbutton.reste.active:after{background:#142743}
+#rappel.anime{animation:arrive .5s cubic-bezier(.22,.61,.36,1)}#rappel.anime .nord{transform-origin:22px 22px;animation:cherche 1.9s ease-in-out .15s both}
+@keyframes arrive{from{opacity:0;transform:translateY(-12px)}}@keyframes cherche{0%{transform:rotate(-120deg)}30%{transform:rotate(48deg)}52%{transform:rotate(-26deg)}72%{transform:rotate(13deg)}88%{transform:rotate(-5deg)}100%{transform:rotate(0)}}
+@media(max-width:760px){#rappel{gap:4px 14px;padding:16px 0 20px}#rappel .aiguille{width:48px;height:48px;grid-row:1}#rappel svg{width:33px;height:33px}#rappel h2{font-size:22px;line-height:25px;align-self:center;margin:0}#rappel p,#rappel .btn{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){#rappel.anime,#rappel.anime .nord{animation:none}}@media print{#rappel{display:none}}
 /* Progression : dépassée au défilement, la barre se colle en haut de l’écran, s’élargit et s’affine ; en remontant, elle revient */
 .fil{display:none;position:fixed;top:0;left:0;overflow:hidden;background:var(--raise);z-index:25;pointer-events:none}.fil>i{display:block;height:100%;background:var(--s);transition:width .7s cubic-bezier(.22,.61,.36,1)}
 .collee .fil{display:block}.collee .track{visibility:hidden}
@@ -453,7 +464,8 @@ function bindForm(el){el.querySelectorAll('[data-field]').forEach(x=>{x.addEvent
 function navActions(back,next,label){return `<div class="step-actions no-print"><button type="button" class="btn secondary" onclick="go(${back})">← Retour</button><button type="button" class="btn secondary" data-plus-tard>Continuer plus tard</button><button type="button" class="btn primary" onclick="go(${next})">${label}</button></div>`;}
 function renderNav(){let nav=$('stepnav');nav.innerHTML=SECTIONS.map((x,i)=>`<button type="button" aria-label="${x}" title="${x}" ${step===i?'aria-current="step"':''} class="navbutton ${step===i?'active':''} ${i<step?'done':''}" onclick="go(${i})"><span class="nav-num">${i===0?'✦':i===6?'✓':i}</span><span>${x}</span></button>`).join('');}
 function verify(){const limits=[['interests',39],['life',10],['traits',20],['values',10]];return limits.filter(([t,n])=>QUESTIONS[t].filter((_,i)=>state.answers[t+'_'+i]!=null).length<n).map(([t,n])=>({t,min:n,count:QUESTIONS[t].filter((_,i)=>state.answers[t+'_'+i]!=null).length}));}
-function go(n){if(n===6){const missing=verify();if(missing.length){const labels={interests:'Thématiques professionnelles',life:'Mes centres d’intérêt',traits:'Personnalité',values:'Motivations'};const idx={interests:2,life:3,traits:4,values:5}[missing[0].t];step=idx;render();const node=$('screen-'+['welcome','school','interests','life','traits','values','results'][idx]).querySelector('#qerr');if(node)node.innerHTML=`<div class="error">Pour obtenir une restitution, réponds à au moins ${missing[0].min} questions de « ${labels[missing[0].t]} » (actuellement ${missing[0].count}).</div>`;return;}}step=n;render();window.scrollTo({top:0,behavior:'instant'});}
+let rappel=0,repere=false;
+function go(n){rappel=0;if(n===6&&verify().length){rappel=1;repere=true;n=1;}step=n;render();window.scrollTo({top:0,behavior:'instant'});}
 function render(){document.querySelectorAll('.screen').forEach(e=>e.classList.add('hide'));const ids=['welcome','school','interests','life','traits','values','results'];$('screen-'+ids[step]).classList.remove('hide');renderNav();if(step===1)renderSchool();if(step===2)renderQuestions('interests','screen-interests','02','Thématiques professionnelles d’intérêt','Quels sujets, activités et grands secteurs de métiers aimerais-tu explorer ? Ta réponse ne mesure ni tes capacités ni tes qualités.',3);if(step===3)renderQuestions('life','screen-life','03','Mes centres d’intérêt au quotidien','Parlons des sorties, des amis, de ton rôle dans les groupes et des activités qui te plaisent. Cela ne détermine pas ton futur métier.',4);if(step===4)renderQuestions('traits','screen-traits','04','Ma personnalité','Comment tu réagis dans des situations variées : les questions sont mélangées, sans catégories affichées pour ne pas orienter les réponses.',5);if(step===5)renderValues();if(step===6)renderResults();}
 function metric(type,groups){let o={};for(const key of Object.keys(groups)){let a=QUESTIONS[type].map(([k],i)=>k===key&&state.answers[type+'_'+i]!=null?Number(state.answers[type+'_'+i]):null).filter(x=>x!=null);o[key]=a.length?avg(a)/5:null;}return o;}
 function related(keys,record){let a=keys.map(k=>record[k]).filter(x=>x!=null);return a.length?avg(a):.52;}
@@ -1370,15 +1382,28 @@ let prevu=0;new MutationObserver(()=>{if(!prevu){prevu=1;queueMicrotask(()=>{pre
 habille();
 })();
 
-{const DUREE=480,FIN=5;let p=0,boite=null,image=0,avant=0;const doux=matchMedia('(prefers-reduced-motion:reduce)'),courbe=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
-const dessine=t=>{image=0;const b=document.querySelector('.screen:not(.hide) .progressbox');if(!b){boite=null;p=0;return;}
- const piste=b.querySelector('.track'),fil=b.querySelector('.fil'),r=piste.getBoundingClientRect(),but=r.top<0?1:0;
- if(b!==boite||doux.matches){boite=b;p=but;}else{const pas=Math.min(50,avant?t-avant:16)/DUREE;p=but?Math.min(1,p+pas):Math.max(0,p-pas);}
- b.classList.toggle('collee',p>0);
- if(p>0){const e=courbe(p),large=document.documentElement.clientWidth,s=fil.style;s.top=Math.max(0,r.top)*(1-e)+'px';s.left=r.left*(1-e)+'px';s.width=r.width+(large-r.width)*e+'px';s.height=r.height+(FIN-r.height)*e+'px';}
- avant=t;if(p!==but)image=requestAnimationFrame(dessine);else avant=0;};
+{const PARTIES={interests:2,life:3,traits:4,values:5},suite=renderSchool,avant=render;
+renderSchool=function(){suite();if(!rappel||step!==1||!verify().length)return;const d=document.createElement('section');d.id='rappel';d.className='no-print'+(rappel===1?' anime':'');d.setAttribute('aria-labelledby','rappelTitre');
+ d.innerHTML='<div class="aiguille" aria-hidden="true"><svg viewBox="0 0 44 44"><g class="nord"><path d="M22 3 28 22H16Z" fill="#f98668"/><path d="M22 41 16 22H28Z" fill="#fff"/></g><circle cx="22" cy="22" r="3" fill="#142743"/></svg></div><h2 id="rappelTitre" tabindex="-1">Presque !</h2><p>Il te manque encore quelques réponses pour un compte rendu qui te ressemble. En haut, un point jaune signale les étapes à compléter. Dans ces étapes, les questions qui restent sont <mark>en jaune clair</mark>.</p><button type="button" class="btn primary" id="rappelVa">Voir ce qui reste</button>';
+ document.getElementById('screen-school').prepend(d);if(rappel===1){rappel=2;setTimeout(()=>document.getElementById('rappelTitre')?.focus({preventScroll:true}),50);}};
+/* Repères : seulement après une demande de compte rendu incomplète, et seulement dans les parties qui n’ont pas assez de réponses */
+const marque=()=>{const manque=repere?verify().map(m=>PARTIES[m.t]):[];if(!manque.length)repere=false;
+ document.querySelectorAll('#stepnav .navbutton').forEach((b,i)=>{const oui=manque.includes(i);b.classList.toggle('reste',oui);b.setAttribute('aria-label',SECTIONS[i]+(oui?' (à compléter)':''));});
+ document.querySelectorAll('.screen:not(.hide) .qcard').forEach(c=>c.classList.toggle('reste',manque.includes(step)&&!c.classList.contains('answered')));};
+render=function(){avant();marque();};document.addEventListener('change',e=>{if(repere&&e.target.closest?.('.qcard'))marque();});
+document.addEventListener('click',e=>{if(!e.target.closest('#rappelVa'))return;rappel=0;const t=verify()[0]?.t,k=Q_CLES.find(z=>z.startsWith(t+'_')&&state.answers[z]==null);if(k)vaA(k);});}
+{const COURSE=140,FIN=5;let p=0,boite=null,image=0,avant=0,dernier=0,elan=0;const doux=matchMedia('(prefers-reduced-motion:reduce)'),courbe=t=>t*t*(3-2*t);
+const dessine=t=>{image=0;const b=document.querySelector('.screen:not(.hide) .progressbox');if(!b){boite=null;p=avant=elan=0;return;}
+ const piste=b.querySelector('.track'),fil=b.querySelector('.fil'),r=piste.getBoundingClientRect(),dt=avant?Math.min(50,Math.max(1,t-avant)):16;
+ /* La position de défilement fixe la forme ; en remontée rapide, l’élan (px/ms) fait commencer le retour plus tôt */
+ elan=avant?elan*.5+Math.max(0,(r.top-dernier)/dt)*.5:0;if(elan<.02)elan=0;
+ let but=Math.min(1,Math.max(0,(-r.top-elan*110)/COURSE));if(doux.matches)but=r.top<0?1:0;
+ if(b!==boite||doux.matches){boite=b;p=but;elan=0;}else{p+=(but-p)*(1-Math.exp(-dt/40));if(Math.abs(but-p)<.004)p=but;}
+ b.classList.toggle('collee',p>0||r.top<0);
+ if(p>0||r.top<0){const e=courbe(p),large=document.documentElement.clientWidth,s=fil.style;s.top=Math.max(0,r.top)+'px';s.left=r.left*(1-e)+'px';s.width=r.width+(large-r.width)*e+'px';s.height=r.height+(FIN-r.height)*e+'px';}
+ const bouge=r.top!==dernier;dernier=r.top;avant=t;if(p!==but||elan||bouge)image=requestAnimationFrame(dessine);else avant=0;};
 const carte=()=>{const c=document.getElementById('bandeauReprise');if(!c)return;const y=document.querySelector('.pied').getBoundingClientRect().top,a=document.querySelector('.screen:not(.hide) .step-actions'),haut=innerHeight;
- if(c.textContent.startsWith('Cet appareil est à toi')){c.classList.toggle('range',!!a&&a.getBoundingClientRect().top<haut-10);}else c.style.bottom=y<haut?haut-y+16+'px':'';};
+ if(c.textContent.startsWith('Cet appareil est à toi')){c.classList.toggle('range',!!document.getElementById('rappel')||!!a&&a.getBoundingClientRect().top<haut-10);}else c.style.bottom=y<haut?haut-y+16+'px':'';};
 const suis=()=>{carte();if(!image)image=requestAnimationFrame(dessine);};addEventListener('scroll',suis,{passive:true});addEventListener('resize',suis);const r=render;render=function(){r();suis();};suis();}
 </script>
 </body></html>
