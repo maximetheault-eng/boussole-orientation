@@ -284,14 +284,15 @@ select{overflow:hidden;text-overflow:ellipsis}
 .pied .tools{order:0;padding:0;gap:0 20px;justify-content:flex-start;width:auto}.pied .tools>.hrow{gap:0 20px}
 .pied a,.pied .tools .btn.btn,.pied .tools .checkchip{color:inherit;font-size:13px;line-height:24px;padding:4px 0;text-decoration:none;text-underline-offset:4px}
 .pied a:hover,.pied .tools .btn.btn:hover{color:var(--ink);text-decoration:underline}
-@media(max-width:760px){.pied .tools,.pied-liens.pied-liens{display:flex;flex-flow:row wrap;gap:0 20px}.pied .tools>.hrow{display:contents}.pied .tools .checkchip{order:9}}
+@media(max-width:760px){.pied .tools,.pied-liens.pied-liens{display:flex;flex-flow:row wrap;gap:0 20px}.pied .tools>.hrow{display:contents}}
 @media(pointer:coarse){.pied a,.pied .tools .btn.btn,.pied .tools .checkchip{padding:10px 0;min-height:44px}}
 .pied.pied-3{background:#142743;color:#b9c8d6;padding-block:36px 32px}
 .pied-3 h2{display:none}.pied-3 .pied-marque{color:#fff}
 .pied-3 .pied-in{display:grid;grid-template-columns:auto auto;justify-content:space-between;align-items:center;gap:16px 40px}
-.pied-3 .pied-liens{display:flex;flex-wrap:wrap;gap:0 24px;order:1;justify-content:flex-end}.pied-3 .pied-outils{order:2}.pied-3 small{order:3;text-align:right}
+.pied-3 .pied-outils .tools{gap:0 24px}.pied-3 .pied-liens{display:flex;flex-wrap:wrap;gap:0 24px;order:1;justify-content:flex-end}.pied-3 .pied-outils{order:2}.pied-3 small{order:3;text-align:right}
 .pied-3 a:hover,.pied-3 .tools .btn.btn:hover{color:#fff}.pied-3 .tools .checkchip input{accent-color:#30d3b9}.pied .tools .checkchip.checkchip:hover{background:none;color:inherit}
-@media(max-width:900px){.pied-3 .pied-in{grid-template-columns:1fr;gap:12px}.pied-3 small{text-align:left}.pied-3 .pied-liens{justify-content:flex-start}}
+@media(max-width:760px){.pied-3 .pied-in{grid-template-columns:1fr 1fr;align-items:start;gap:12px 20px}.pied-3 .pied-marque,.pied-3 small{grid-column:1/-1}.pied-3 small{text-align:left}
+.pied-3 .pied-outils{order:1}.pied-3 .tools.tools,.pied-3 .pied-liens.pied-liens{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:0}}
 .side.side>small{display:none}
 /* Bandeau C : bleu nuit, étapes en numéros, seul le nom de l'étape en cours s'affiche */
 .side{display:flex;align-items:stretch;justify-content:space-between;gap:16px;background:#142743;padding:0 max(32px,calc(50vw - 560px))}
@@ -304,8 +305,11 @@ body[data-step="0"] .navbutton.navbutton.active,body[data-step="6"] .navbutton.n
 /* Demandes : petite carte dans le coin */
 #bandeauReprise{position:fixed;z-index:30;right:24px;bottom:24px;width:320px;padding:16px 20px 8px;box-shadow:0 6px 28px #14274333;color:var(--ink)}
 @media(max-width:760px){#bandeauReprise{right:12px;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));width:auto;padding:14px 16px 4px}}
-/* Progression : un fil reste visible en haut de l’écran */
-.fil{display:block;position:fixed;top:0;left:0;height:5px;background:var(--ink);z-index:25;transition:width .7s cubic-bezier(.22,.61,.36,1)}
+/* La question s’efface en bas de page pour ne couvrir ni « Continuer » ni les liens */
+#bandeauReprise{transition:opacity .2s,visibility .2s}#bandeauReprise.range{opacity:0;visibility:hidden}
+/* Progression : dépassée au défilement, la barre se colle en haut de l’écran, s’élargit et s’affine ; en remontant, elle revient */
+.fil{display:none;position:fixed;top:0;left:0;overflow:hidden;background:var(--raise);z-index:25;pointer-events:none}.fil>i{display:block;height:100%;background:var(--s);transition:width .7s cubic-bezier(.22,.61,.36,1)}
+.collee .fil{display:block}.collee .track{visibility:hidden}
 @media print{.fil{display:none!important}}
 /* Boutons du bas du compte rendu : alignés sur le texte, plus collés au bord */
 @media screen{#screen-results>.hrow{margin-inline:auto!important;gap:12px}}
@@ -416,8 +420,8 @@ function renderSchool(){
  $('screen-school').querySelectorAll('#f-grade,#f-track,#f-series').forEach(el=>el.addEventListener('change',()=>renderSchool()));
  $('screen-school').querySelectorAll('input[data-check="specs"]').forEach(el=>el.addEventListener('change',()=>renderSchool()));
 }
-function avance(boite,but){const barre=boite.querySelector('.fill'),pct=boite.querySelector('.progressline span:last-child'),dit=v=>{pct.textContent=Math.round(v)+' %';};barre.style.width=but+'%';boite.querySelector('.fil').style.width=but+'%';cancelAnimationFrame(avance.t);if(matchMedia('(prefers-reduced-motion:reduce)').matches)return dit(but);const fin=performance.now()+750,suit=()=>{if(!boite.isConnected)return;if(performance.now()>=fin)return dit(but);dit(barre.getBoundingClientRect().width/barre.parentElement.getBoundingClientRect().width*100||0);avance.t=requestAnimationFrame(suit);};suit();}
-function progressSection(title,num,desc,questionType){const qs=QUESTIONS[questionType];const answered=qs.filter((_,idx)=>state.answers[questionType+'_'+idx]!=null).length;return `<div class="eyebrow">${num} / ON APPREND À TE CONNAÎTRE</div><h1 class="screen-title">${title}</h1><p class="lead">${desc}</p><div class="progressbox"><div class="progressline"><span>${answered} sur ${qs.length} réponses</span><span>${Math.round(answered/qs.length*100)} %</span></div><div class="track"><div class="fill" style="width:${answered/qs.length*100}%"></div></div><div class="fil" style="width:${answered/qs.length*100}%"></div></div>`;}
+function avance(boite,but){const barre=boite.querySelector('.fill'),pct=boite.querySelector('.progressline span:last-child'),dit=v=>{pct.textContent=Math.round(v)+' %';};barre.style.width=but+'%';boite.querySelector('.fil>i').style.width=but+'%';cancelAnimationFrame(avance.t);if(matchMedia('(prefers-reduced-motion:reduce)').matches)return dit(but);const fin=performance.now()+750,suit=()=>{if(!boite.isConnected)return;if(performance.now()>=fin)return dit(but);dit(barre.getBoundingClientRect().width/barre.parentElement.getBoundingClientRect().width*100||0);avance.t=requestAnimationFrame(suit);};suit();}
+function progressSection(title,num,desc,questionType){const qs=QUESTIONS[questionType];const answered=qs.filter((_,idx)=>state.answers[questionType+'_'+idx]!=null).length;return `<div class="eyebrow">${num} / ON APPREND À TE CONNAÎTRE</div><h1 class="screen-title">${title}</h1><p class="lead">${desc}</p><div class="progressbox"><div class="progressline"><span>${answered} sur ${qs.length} réponses</span><span>${Math.round(answered/qs.length*100)} %</span></div><div class="track"><div class="fill" style="width:${answered/qs.length*100}%"></div></div><div class="fil" aria-hidden="true"><i style="width:${answered/qs.length*100}%"></i></div></div>`;}
 function renderQuestions(type,target,num,title,desc,next){const arr=QUESTIONS[type];let group=type==='interests'?INTEREST:type==='life'?LIFE:type==='traits'?TRAIT:VALUE;
  $(target).innerHTML=progressSection(title,num,desc,type)+`<div class="q-section-note"><b>Comment répondre ?</b><span> De 1 « pas du tout » à 5 « tout à fait », ${({interests:"selon les sujets et métiers qui t’intriguent",life:"selon tes préférences réelles",traits:"selon tes habitudes, sans essayer d’être parfait(e)",values:"selon ce qui compte pour ton avenir"})[type]}. Tu peux laisser quelques questions de côté.</span></div><div class="scale-legend"><span>1 · Pas du tout</span><span>3 · Moyennement</span><span>5 · Tout à fait</span></div><div class="questions">${arr.map(([key,q],ix)=>{let answer=state.answers[type+'_'+ix];return `<div class="qcard ${answer?'answered':''}"><div><span class="qtag">${String(ix+1).padStart(2,'0')}${type==='interests'?' · '+esc(group[key]):''}</span><p class="qtitle">${esc(q)}</p></div><div class="scale" role="radiogroup" aria-label="${esc(q)}">${[1,2,3,4,5].map(n=>`<input type="radio" name="${type}_${ix}" id="${type}_${ix}_${n}" value="${n}" ${Number(answer)===n?'checked':''}><label title="${n} sur 5" for="${type}_${ix}_${n}">${n}</label>`).join('')}</div></div>`}).join('')}</div><div id="qerr" aria-live="polite"></div>${navActions(num-1,next,'Continuer →')}`;
  $(target).querySelectorAll('input[type=radio]').forEach(el=>el.addEventListener('change',e=>{state.answers[e.target.name]=Number(e.target.value);let card=e.target.closest('.qcard');card.classList.add('answered');let count=arr.filter((_,ix)=>state.answers[type+'_'+ix]!=null).length;$(target).querySelector('.progressline span').textContent=count+' sur '+arr.length+' réponses';avance($(target).querySelector('.progressbox'),count/arr.length*100);}));}
@@ -1111,7 +1115,7 @@ const dureGarde=()=>!!lisCoffre('localStorage');
 function ecris(k){try{coffre(k).setItem(CLE,JSON.stringify({date:Date.now(),step,state,q:Q_VERSION}));return true;}catch(e){return false;}}
 function garde(){effacee=false;clearTimeout(garde.t);garde.t=setTimeout(gardeVite,300);}
 function gardeVite(){if(effacee||!Object.keys(state.answers).length&&!Object.values(state.profile).some(v=>typeof v==='string'&&v))return;ecris('sessionStorage');if(dureGarde())ecris('localStorage');}
-function montreGarde(){const h=$('gardeBarre');if(!h)return;const long=dureGarde();h.innerHTML=`<label class="checkchip"><input type="checkbox" id="gardeLong" ${long?'checked':''}><span>C’est mon appareil : garder mes réponses ${JOURS} jours</span></label><button type="button" class="btn secondary tiny" id="toutEffacer">Tout effacer</button>`;
+function montreGarde(){const h=$('gardeBarre');if(!h)return;const long=dureGarde();h.innerHTML=`<input type="checkbox" id="gardeLong" hidden ${long?'checked':''}><button type="button" class="btn secondary tiny" id="toutEffacer">Tout effacer</button>`;
  $('gardeLong').addEventListener('change',e=>{if(e.target.checked){if(!ecris('localStorage')){e.target.checked=false;alert('Ce navigateur refuse la sauvegarde. Utilise « Continuer plus tard » pour garder tes réponses.');}}else try{localStorage.removeItem(CLE);}catch(x){}});$('toutEffacer').addEventListener('click',resetTest);}
 let perduesAuChargement=0;function reprend(){const s=lisCoffre('sessionStorage')||lisCoffre('localStorage');if(!s)return;state=nettoieEtat({...s.state,q:s.q});perduesAuChargement=state.perdues;delete state.perdues;step=Math.max(0,Math.min(6,Number(s.step)||0));if(step===6&&verify().length)step=5;}
 
@@ -1157,7 +1161,7 @@ var u=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&
 function note(id,t,apres){if(document.getElementById(id))return;var p=document.createElement('p');p.id=id;p.className='info-nav no-print';p.textContent=t;apres.parentNode.insertBefore(p,apres.nextSibling);}
 if(appli)note('infoAppli','Tu lis cette page dans une appli : le PDF et la sauvegarde peuvent ne pas marcher. Ouvre-la plutôt dans '+(ios?'Safari':'ton navigateur')+', avec le menu de l’appli.',document.querySelector('.top'));
 document.addEventListener('change',function(e){if(e.target.id!=='gardeLong')return;var v=document.getElementById('infoSafari');if(v)v.remove();
- if(e.target.checked&&safari&&!pose)note('infoSafari','Sur iPhone, iPad et Safari, le navigateur peut effacer tes réponses après 7 jours sans revenir ici. Pour ne rien perdre, utilise « Continuer plus tard ».',document.getElementById('gardeBarre'));});
+ if(e.target.checked&&safari&&!pose)bandeau('Sur iPhone, iPad et Safari, le navigateur peut effacer tes réponses après 7 jours sans revenir ici. Pour ne rien perdre, utilise « Continuer plus tard ».');});
 })();
 </script>
 <script>
@@ -1365,5 +1369,16 @@ function THEME(hero,ban){
 let prevu=0;new MutationObserver(()=>{if(!prevu){prevu=1;queueMicrotask(()=>{prevu=0;habille();});}}).observe(q('.main'),{childList:true,subtree:true});
 habille();
 })();
+
+{const DUREE=480,FIN=5;let p=0,boite=null,image=0,avant=0;const doux=matchMedia('(prefers-reduced-motion:reduce)'),courbe=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const dessine=t=>{image=0;const b=document.querySelector('.screen:not(.hide) .progressbox');if(!b){boite=null;p=0;return;}
+ const piste=b.querySelector('.track'),fil=b.querySelector('.fil'),r=piste.getBoundingClientRect(),but=r.top<0?1:0;
+ if(b!==boite||doux.matches){boite=b;p=but;}else{const pas=Math.min(50,avant?t-avant:16)/DUREE;p=but?Math.min(1,p+pas):Math.max(0,p-pas);}
+ b.classList.toggle('collee',p>0);
+ if(p>0){const e=courbe(p),large=document.documentElement.clientWidth,s=fil.style;s.top=Math.max(0,r.top)*(1-e)+'px';s.left=r.left*(1-e)+'px';s.width=r.width+(large-r.width)*e+'px';s.height=r.height+(FIN-r.height)*e+'px';}
+ avant=t;if(p!==but)image=requestAnimationFrame(dessine);else avant=0;};
+const carte=()=>{const c=document.getElementById('bandeauReprise');if(!c)return;const y=document.querySelector('.pied').getBoundingClientRect().top,a=document.querySelector('.screen:not(.hide) .step-actions'),haut=innerHeight;
+ if(c.textContent.startsWith('Cet appareil est à toi')){c.classList.toggle('range',!!a&&a.getBoundingClientRect().top<haut-10);}else c.style.bottom=y<haut?haut-y+16+'px':'';};
+const suis=()=>{carte();if(!image)image=requestAnimationFrame(dessine);};addEventListener('scroll',suis,{passive:true});addEventListener('resize',suis);const r=render;render=function(){r();suis();};suis();}
 </script>
 </body></html>
