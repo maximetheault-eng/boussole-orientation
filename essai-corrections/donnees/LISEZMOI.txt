@@ -1,3 +1,7 @@
-Base des métiers de la Boussole, dérivée des données Onisep (Idéo-Fiches métiers, Idéo-Métiers), France Travail (ROME 4.0) et LIFT, HEC Paris.
-Licence : Open Database License (ODbL) 1.0, https://opendatacommons.org/licenses/odbl/1-0/
+Bases de données de la Boussole
+Licence des deux fichiers : Open Database License (ODbL) 1.0, https://opendatacommons.org/licenses/odbl/1-0/
+
+metiers.json : 1237 métiers, tous ceux du site. 1165 viennent des données Onisep (Idéo-Fiches métiers, Idéo-Métiers), complétées par France Travail (ROME 4.0) et LIFT, HEC Paris (CC BY 4.0). 72 fiches et certaines voies d'accès ont été ajoutées à partir du ROME 4.0 et de sources officielles.
 Les thèmes, traits et valeurs associés à chaque métier sont une adaptation de la Boussole.
+
+ecoles.json : 3570 établissements et leurs formations hors Parcoursup, au 30/12/2026. Dérivé des données Onisep (Idéo-Actions de formation initiale, Idéo-Fiches formations), moins la carte des formations Parcoursup (ministère de l'Enseignement supérieur, licence ouverte). Le sens des colonnes est dans « source ».
