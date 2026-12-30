@@ -1001,10 +1001,10 @@ function departage(rated){const e=[];for(const t in QUESTIONS){const g={};QUESTI
  const signe=(id,q)=>{let x=0x811c9dc5;for(const c of id+'|'+q){x^=c.charCodeAt(0);x=Math.imul(x,0x01000193);}x^=x>>>15;x=Math.imul(x,0x2c1b3c6d);x^=x>>>12;return x&1?1:-1;};
  const cle=new Map(rated.map(j=>[j.id,j.raw+(j.reve?0:clamp(e.reduce((s,[q,d])=>s+d*signe(j.id,q),0)/norme*ECART_MAX/2,-ECART_MAX,ECART_MAX))]));
  return [...rated].sort((a,b)=>cle.get(b.id)-cle.get(a.id));}
-// Deux métiers au plus par fiche ROME, et jamais deux variantes du même nom (« juriste » et « juriste du sport »).
+// 4 métiers au plus par fiche ROME, et 3 au plus dont le nom commence pareil (« ingénieur » : 38 métiers dans une seule fiche ROME).
 // Les spécialités très proches qui ne sont pas dans les 16 (pédiatre pour médecin) sont citées dans la fiche.
 function voisins(job){if(!job.rome||!computed)return '';const pris=new Set(computed.chosen.map(j=>j.id)),l=(computed.tour||computed.rated).filter(j=>j.rome===job.rome&&j.id!==job.id&&!pris.has(j.id)&&!estEcarte(j.id)).slice(0,4);return l.length?`<p class="voisins"><b>Métiers proches :</b> ${l.map(j=>esc(nomClair(j))).join(', ')}.</p>`:'';}
-function placeParFiche(){const vus={},tete=j=>normalized(j.name).split(/[^a-z]+/)[0].slice(0,8);return {libre:j=>!j.rome||!vus[j.rome]||vus[j.rome].length<2&&!vus[j.rome].includes(tete(j)),prend:j=>{if(j.rome)(vus[j.rome]=vus[j.rome]||[]).push(tete(j));}};}
+function placeParFiche(){const vus={},tete=j=>normalized(j.name).split(/[^a-z]+/)[0].slice(0,8);return {libre:j=>!j.rome||!vus[j.rome]||vus[j.rome].length<4&&vus[j.rome].filter(x=>x===tete(j)).length<3,prend:j=>{if(j.rome)(vus[j.rome]=vus[j.rome]||[]).push(tete(j));}};}
 function scoring(){const i0=metric('interests',INTEREST),t0=metric('traits',TRAIT),v0=metric('values',VALUE),p=state.profile,actes=lireActivites(),ind=indices(actes);
  // Ce que l’élève fait déjà complète ses réponses : le classement en tient compte, les graphiques montrent ses réponses brutes.
  const i=enrichi(i0,ind.th),t=enrichi(t0,ind.tr),v=enrichi(v0,ind.va);
@@ -1033,10 +1033,10 @@ function scoring(){const i0=metric('interests',INTEREST),t0=metric('traits',TRAI
  let chosen=[],cnt={},fam={};const pistes=pistesDe(i,rated,i0),tour=departage(rated),place=placeParFiche();
  if(pistes){const pris=new Set(),prend=(j,k)=>{chosen.push({...j,piste:k});pris.add(j.id);place.prend(j);};
   [...dreams].map(id=>rated.find(j=>j.id===id)).filter(Boolean).forEach(j=>prend(j,'reve'));const reste=16-chosen.length;
-  pistes.forEach((k,n)=>{let q=Math.floor(reste/3)+(n<reste%3?1:0),f={};for(const j of tour){if(!q)break;const f3=(j.rome||j.id).slice(0,3);if(j.i[0]!==k||j.years>dureeMax()||pris.has(j.id)||!place.libre(j)||(f[f3]||0)>=2)continue;prend(j,k);f[f3]=(f[f3]||0)+1;q--;}});}
- // Avec plus de 1 000 métiers, les voisins immédiats se suivent : 5 par univers, 3 par famille ROME, 2 par fiche ROME s’ils ne portent pas le même nom.
+  pistes.forEach((k,n)=>{let q=Math.floor(reste/3)+(n<reste%3?1:0),f={};for(const j of tour){if(!q)break;const f3=(j.rome||j.id).slice(0,3);if(j.i[0]!==k||j.years>dureeMax()||pris.has(j.id)||!place.libre(j)||(f[f3]||0)>=4)continue;prend(j,k);f[f3]=(f[f3]||0)+1;q--;}});}
+ // Avec plus de 1 000 métiers, les voisins immédiats se suivent : 7 par univers, 5 par famille ROME, 4 par fiche ROME, 3 qui commencent par le même mot.
  else{for(const id of dreams){const j=rated.find(z=>z.id===id);if(j){chosen.push(j);place.prend(j);}}
- for(const j of tour){if(chosen.length>=16)break;if(dreams.has(j.id))continue;const f3=(j.rome||j.id).slice(0,3);if(!j.reve&&((cnt[j.sector]||0)>=5||(fam[f3]||0)>=3||!place.libre(j)))continue;chosen.push(j);place.prend(j);cnt[j.sector]=(cnt[j.sector]||0)+1;if(j.rome)fam[f3]=(fam[f3]||0)+1;}chosen.sort((a,b)=>b.raw-a.raw);}
+ for(const j of tour){if(chosen.length>=16)break;if(dreams.has(j.id))continue;const f3=(j.rome||j.id).slice(0,3);if(!j.reve&&((cnt[j.sector]||0)>=7||(fam[f3]||0)>=5||!place.libre(j)))continue;chosen.push(j);place.prend(j);cnt[j.sector]=(cnt[j.sector]||0)+1;if(j.rome)fam[f3]=(fam[f3]||0)+1;}chosen.sort((a,b)=>b.raw-a.raw);}
  // Le métier que l’élève a écrit ouvre toujours la liste.
  {const o=[...dreams],rang=j=>o.includes(j.id)?o.indexOf(j.id):99;if(o.length)chosen=chosen.map((j,n)=>[j,n]).sort((a,b)=>rang(a[0])-rang(b[0])||a[1]-b[1]).map(z=>z[0]);}
  let worlds=Object.entries(SECTOR_LABEL).map(([key,label])=>({key,label,score:avg(rated.filter(j=>j.sector===key).slice(0,3).map(j=>j.score))||0})).sort((a,b)=>b.score-a.score).slice(0,4);
