@@ -445,6 +445,13 @@ body[data-step] .stepnav .navbutton.navbutton.active{background:none}
 @media(max-width:760px){.duo{align-items:flex-start}}
 .refait{color:#cfdae5;font-size:16px}.refait:empty{display:none}
 .fen .choix{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+/* ===== Haut de page ===== */
+#hautPage{position:fixed;z-index:27;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center;gap:8px;min-width:46px;min-height:46px;padding:0;background:#142743;color:#fff;border:1px solid #6f86a3;cursor:pointer;font:700 14px/18px Archivo,system-ui,sans-serif;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+#hautPage.la{opacity:1;visibility:visible}#hautPage:hover{background:#22395c}#hautPage:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+#hautPage svg{width:18px;height:18px;flex:none}
+@media(min-width:1440px){#hautPage{bottom:24px;width:148px;padding:0 12px}.revenir{bottom:82px!important}.revenir button{width:148px}}
+@media(max-width:1439px){#hautPage span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+@media(prefers-reduced-motion:reduce){#hautPage{transition:none}}@media print{#hautPage{display:none!important}}
 </style>
 </head>
 <body>
@@ -1554,7 +1561,8 @@ document.addEventListener('change',e=>{const c=e.target.closest?.('.scale')&&e.t
 let att=0;new MutationObserver(()=>{if(!att){att=1;setTimeout(()=>{att=0;prepare();},0);}}).observe(z,{childList:true,subtree:true});prepare();
 /* Le message « Tes réponses sont revenues » ne suit pas l’élève sur le compte rendu, où il couvrirait la fleur */
 const avant=render;let vu=step;render=function(){const change=step!==vu;vu=step;avant();if(change&&step===6)document.getElementById('bandeauReprise')?.remove();};}
-</script><script>
+</script><button type="button" id="hautPage" class="no-print"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 16V3M3 9l6-6 6 6"/></svg><span>Haut de page</span></button>
+<script>
 'use strict';
 {const z=document.getElementById('screen-results'),qa=(s,r=z)=>[...r.querySelectorAll(s)],N=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;if(t==='button')e.type='button';return e;};
 const T=['#f78467','#30d3b9','#b7abe8','#f0bf53','#8fe3d6','#d3dee8'],titre=t=>t.replace(/ \([^)]*\)/g,'');
@@ -1639,4 +1647,13 @@ function demandeReset(){ouvreFenetre('Effacer toutes tes réponses ?','<p>Tes r�
  const f=document.getElementById('fenetre');f.querySelector('[data-garde-tout]').addEventListener('click',fermeFenetre);
  f.querySelector('[data-efface-tout]').addEventListener('click',()=>{fermeFenetre();videTout();const m=document.querySelector('.refait');m.textContent='C’est effacé, tu repars de zéro.';document.querySelector('#screen-welcome .btn.primary').focus({preventScroll:true});});}
 {const voit=()=>document.querySelector('#screen-welcome .refaire').classList.toggle('hide',!aDesReponses()),f=render;render=function(){f();voit();if(step)document.querySelector('.refait').textContent='';};voit();}
+/* Haut de page : monte en moins d'une seconde, un geste de l'élève arrête le mouvement */
+{const b=document.getElementById('hautPage'),pied=document.querySelector('.pied');let im=0,vu=0;const stop=()=>{cancelAnimationFrame(im);im=0;};
+for(const t of ['wheel','touchstart','keydown','pointerdown'])addEventListener(t,stop,{passive:true});
+/* Au bas de la page, le bouton s'arrête au-dessus du bandeau pour ne couvrir aucun lien */
+const pose=()=>{vu=0;b.classList.toggle('la',step===6&&scrollY>innerHeight);const p=pied?innerHeight-pied.getBoundingClientRect().top:0;b.style.transform=p>0&&innerWidth<1440?`translateY(${-Math.round(p)}px)`:'';};
+const suis=()=>{if(!vu)vu=requestAnimationFrame(pose);};addEventListener('scroll',suis,{passive:true});addEventListener('resize',suis);
+b.addEventListener('click',()=>{stop();b.blur();const y0=scrollY,va=y=>scrollTo({top:y,behavior:'instant'});if(matchMedia('(prefers-reduced-motion:reduce)').matches)return va(0);
+ const D=Math.min(900,450+y0/40);let t0=0;const pas=t=>{t0=t0||t;const p=Math.min(1,(t-t0)/D),q=p<.5?4*p*p*p:1-Math.pow(2-2*p,3)/2;va(y0*(1-q));im=p<1?requestAnimationFrame(pas):0;};im=requestAnimationFrame(pas);});
+const f=render;render=function(){stop();f();suis();};pose();}
 </script></body></html>
