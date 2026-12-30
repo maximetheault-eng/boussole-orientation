@@ -432,6 +432,13 @@ mark.vide .lu{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:i
 .commun{padding:12px 16px 4px;margin-bottom:16px;break-inside:avoid}.commun .cg div,.commun p.p{font-size:9pt!important;line-height:1.4!important}.commun h4{font-size:13pt}
 #screen-results .career.career{break-before:page;border-top:0;padding-top:0;padding-bottom:0}#screen-results .career h3{font-size:22pt}#screen-results .career .route{margin-bottom:10px}#screen-results .career>p{font-size:10.5pt;line-height:1.4}
 .route:has(>.campus-results):not(:has(.campus-results>*:not(.rep))){display:none}}
+/* ===== Barre d'étapes : bloc qui glisse et coche qui se trace ===== */
+.stepnav.stepnav{position:relative;isolation:isolate}
+.stepnav::before{content:"";position:absolute;z-index:-1;inset:0 auto 0 0;width:100%;transform-origin:0 0;transform:translateX(var(--gx,0)) scaleX(var(--gl,0));background:var(--s)}
+.stepnav.glisse::before{transition:transform .42s cubic-bezier(.3,.75,.25,1),background-color .42s}
+body[data-step="0"] .stepnav::before,body[data-step="6"] .stepnav::before{background:#fff}
+body[data-step] .stepnav .navbutton.navbutton.active{background:none}
+@media(prefers-reduced-motion:reduce){.stepnav.glisse::before{transition:none}}
 </style>
 </head>
 <body>
@@ -1608,4 +1615,16 @@ const DIT=[[/^\s*Cet appareil est à toi/,'Cet appareil est à\u00a0toi\u00a0?']
 document.addEventListener('click',e=>{const c=carte();if(c&&!c.contains(e.target))c.classList.add('petit');});document.addEventListener('keydown',e=>{if(e.key==='Escape')carte()?.classList.add('petit');});
 new MutationObserver(carte).observe(document.querySelector('.top').parentNode,{childList:true});
 {const f=render;render=function(){f();montreRetour();carte();};}carte();pose();}
+/* Barre d'étapes */
+{const nav=document.getElementById('stepnav'),D=420,E='cubic-bezier(.3,.75,.25,1)',calme=matchMedia('(prefers-reduced-motion:reduce)'),B=()=>[...nav.children],milieu=b=>{const r=b.querySelector('.nav-num').getBoundingClientRect();return r.left+r.width/2;};
+let fin=0;
+const cale=()=>{const a=nav.querySelector('.active');if(!a||!nav.clientWidth)return;const n=nav.getBoundingClientRect(),r=a.getBoundingClientRect();nav.style.setProperty('--gx',(r.left-n.left).toFixed(2)+'px');nav.style.setProperty('--gl',(r.width/n.width).toFixed(5));};
+const coche=()=>{if(calme.matches)return;nav.lastElementChild.querySelector('.nav-num').animate([{transform:'scale(1)',clipPath:'inset(-20% 100% -20% -20%)'},{transform:'scale(1.22)',clipPath:'inset(-20% -20% -20% -20%)',offset:.6},{transform:'scale(1)',clipPath:'inset(-20% -20% -20% -20%)'}],{duration:480,easing:'ease-out'});};
+const f=render;let vu=step;
+render=function(){const change=vu!==step,avant=change&&!calme.matches?B().map(b=>[milieu(b),getComputedStyle(b).color]):null;vu=step;f();
+ if(change&&!calme.matches){nav.classList.add('glisse');fin=performance.now()+D;}cale();if(!avant)return;
+ B().forEach((b,i)=>{const [x,c]=avant[i],d=x-milieu(b),k=getComputedStyle(b).color;if(Math.abs(d)>.5||c!==k)b.animate([{transform:`translateX(${d}px)`,color:c},{transform:'none',color:k}],{duration:D,easing:E});if(b.classList.contains('active'))b.lastElementChild.animate([{opacity:0},{opacity:0,offset:.35},{opacity:1}],{duration:D});});};
+const g=go;go=function(n){g(n);if(n===6)coche();};
+/* Au changement de taille, le bloc suit sans animation */
+new ResizeObserver(()=>{if(performance.now()>fin)nav.classList.remove('glisse');cale();}).observe(nav);cale();document.fonts?.ready.then(cale);}
 </script></body></html>
