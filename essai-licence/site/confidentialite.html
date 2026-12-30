@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src https://data.education.gouv.fr; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<link rel="icon" href="icone.svg" type="image/svg+xml"><link rel="icon" href="icone-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="icone-180.png">
+<title>Tes données — Boussole</title>
+<style>:root{color-scheme:light}body{margin:0;background:#fff;color:#243348;font:17px/1.6 Inter,"Segoe UI",system-ui,-apple-system,sans-serif}main{max-width:42em;margin:auto;padding:32px 20px 64px}h1{font-size:32px;line-height:1.2;color:#142743}h2{font-size:20px;margin:32px 0 8px;color:#142743}a{color:#0f6678}mark{background:#ffe9a8}#reglage{background:#f0f4f8;padding:16px 20px;margin:16px 0}#reglage p{margin:0 0 10px}#reglage button{font:inherit;font-weight:700;background:#142743;color:#fff;border:0;min-height:44px;padding:8px 20px;cursor:pointer}#reglage button:focus-visible{outline:3px solid #e4572e;outline-offset:2px}</style></head>
+<body><main><p><a href="./">← Retour à la Boussole</a></p><h1>Tes données</h1>
+<p>En bref : tes réponses restent sur ton appareil. Il n’y a ni compte, ni publicité, ni mesure d’audience.</p>
+<h2>Tes réponses</h2><p>Le calcul et le compte rendu se font dans ton navigateur. Ton prénom, tes notes et tes réponses ne nous sont jamais envoyés : nous ne pouvons ni les lire ni les retrouver. Un pseudonyme suffit.</p>
+<h2>Où elles sont gardées</h2><p>Dans ton navigateur, jusqu’à la fermeture de l’onglet. Si tu réponds « Oui, les garder » quand la Boussole te demande si l’appareil est à toi, elles y restent 30 jours au plus. Sur iPhone, iPad et Safari, le navigateur peut les effacer après 7 jours sans visite. Le bouton « Réinitialiser mes choix », sur l’accueil et sur ton compte rendu, les supprime. Tu as ensuite 10 secondes pour annuler. Sur un ordinateur partagé, au lycée ou au CDI, utilise-le avant de partir.</p>
+<div id="reglage" hidden><p role="status"></p><button type="button"></button></div>
+<h2>Si tu crées un lien ou un PDF</h2><p>« Continuer plus tard » met tes réponses dans le lien lui-même. Elles ne passent pas par notre site, même quand tu ouvres le lien. Mais toute personne qui a ce lien peut les lire : garde-le pour toi. « Partager avec un parent ou un prof » fabrique un PDF sur ton appareil. C’est toi qui choisis ce qu’il contient et à qui tu l’envoies.</p>
+<h2>Quand tu cherches un établissement</h2><p>Quand tu ouvres une fiche métier, ou quand tu cherches une formation, ton navigateur interroge le site public data.education.gouv.fr. Il lui envoie le type de formation, les villes ou régions choisies, ou la position de ta ville arrondie à une dizaine de kilomètres, et, si tu l’as demandé, le filtre « public ». Comme tout site, il voit aussi ton adresse IP. Pour les écoles hors Parcoursup, c’est différent : la liste entière vient de la Boussole et le tri se fait sur ton appareil. Ta ville et tes réponses ne partent pas. Les liens vers Google, l’Onisep ou Parcoursup ouvrent ces sites, qui ont leurs propres règles.</p>
+<h2>Ce que voit l’hébergeur</h2><p>Cette démonstration est hébergée par GitHub Pages. Pour afficher la page, GitHub reçoit ton adresse IP et le type de navigateur, comme pour tout site.</p><p>La version ouverte au public indiquera qui contacter au sujet de tes données.</p></main><script>
+'use strict';
+{const CLE='boussole-reponses',z=document.getElementById('reglage'),p=z.querySelector('p'),b=z.querySelector('button');
+const lis=k=>{try{return window[k].getItem(CLE);}catch(e){return null;}};
+const montre=()=>{const garde=lis('localStorage'),ici=lis('sessionStorage');z.hidden=!garde&&!ici;b.hidden=false;
+ p.textContent=garde?'En ce moment, tes réponses sont gardées 30 jours sur cet appareil.':'En ce moment, tes réponses s’effacent quand tu fermes l’onglet.';b.textContent=garde?'Ne plus les garder':'Les garder 30 jours';};
+b.addEventListener('click',()=>{const garde=lis('localStorage');try{if(garde){if(!lis('sessionStorage'))sessionStorage.setItem(CLE,garde);localStorage.removeItem(CLE);}else localStorage.setItem(CLE,lis('sessionStorage'));sessionStorage.setItem('boussole-appareil',garde?'non':'oui');}catch(e){p.textContent='Ce navigateur refuse la sauvegarde. Utilise « Continuer plus tard ».';b.hidden=true;return;}montre();});
+addEventListener('pageshow',montre);montre();}
+</script></body></html>
